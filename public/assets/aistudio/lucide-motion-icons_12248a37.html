@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucide Motion Icons</title>
+<style>
+  /* Transparent page: no background set on html or body */
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #111;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    padding: 24px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 12px;
+    border: 1px solid rgba(127, 127, 127, 0.25);
+    border-radius: 12px;
+    background: transparent;
+  }
+  .card span { font-size: 12px; opacity: 0.7; }
+  svg.icon {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* Heart: beat */
+  .heart { animation: beat 1.2s ease-in-out infinite; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  /* Star: pulse with rotation */
+  .star { animation: spin-pulse 2.4s ease-in-out infinite; }
+  @keyframes spin-pulse {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(72deg) scale(1.12); }
+  }
+
+  /* Bell: ring */
+  .bell { transform-origin: 50% 10%; animation: ring 2s ease-in-out infinite; }
+  @keyframes ring {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    65% { transform: rotate(14deg); }
+    70% { transform: rotate(-12deg); }
+    75% { transform: rotate(8deg); }
+    80% { transform: rotate(-6deg); }
+    85% { transform: rotate(0deg); }
+  }
+
+  /* Loader: spin */
+  .loader { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Check: draw stroke */
+  .check path {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    animation: draw 1.6s ease-in-out infinite;
+  }
+  @keyframes draw {
+    0% { stroke-dashoffset: 30; }
+    40%, 70% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -30; }
+  }
+
+  /* Search: pulse lens */
+  .search { animation: wobble 2s ease-in-out infinite; }
+  @keyframes wobble {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-2px, -2px); }
+  }
+
+  /* Mail: bounce */
+  .mail { animation: bounce 1.4s ease-in-out infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Zap: flicker */
+  .zap { animation: flicker 1.5s steps(1, end) infinite; }
+  @keyframes flicker {
+    0%, 55% { opacity: 1; }
+    60% { opacity: 0.2; }
+    65% { opacity: 1; }
+    70% { opacity: 0.35; }
+    75%, 100% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="grid">
+
+  <div class="card">
+    <svg class="icon heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+    <span>heart</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span>star</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    <span>bell</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon loader" viewBox="0 0 24 24"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+    <span>loader</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+    <span>check</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>search</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    <span>mail</span>
+  </div>
+
+  <div class="card">
+    <svg class="icon zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+    <span>zap</span>
+  </div>
+
+</div>
+</body>
+</html>

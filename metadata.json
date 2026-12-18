@@ -1,0 +1,6 @@
+{
+  "name": "MediTrack 360",
+  "description": "Practical elderly-friendly medicine and health monitoring prototype connecting patients, caregivers, schedules, dose tracking, expiry, stock, OCR prescription upload, blood pressure, blood sugar, pharmacy lookup, and medicine comparison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediTrack 360 - Complete Medicine & Health Management</title>
+    <meta name="description" content="Practical elderly-friendly medicine and health monitoring prototype connecting patients, caregivers, schedules, dose tracking, expiry, stock, OCR prescription upload, blood pressure, blood sugar, pharmacy lookup, and medicine comparison." />
+    <meta property="og:title" content="MediTrack 360" />
+    <meta property="og:description" content="Practical elderly-friendly medicine and health monitoring prototype." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;900&family=Noto+Sans+Kannada:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+      svg.zap, svg.heart, svg.search, svg.mail, svg.star, svg.loader, svg.check, svg.bell {
+        overflow: visible;
+        transform-box: fill-box;
+        transform-origin: center;
+        opacity: 0.75;
+        transition: opacity 0.3s ease;
+      }
+      button:hover svg.zap, button:hover svg.heart, button:hover svg.search, button:hover svg.mail, button:hover svg.star, button:hover svg.loader, button:hover svg.check, button:hover svg.bell {
+        opacity: 1;
+      }
+      .heart { animation: beat 1.2s ease-in-out infinite; }
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        15% { transform: scale(1.15); }
+        30% { transform: scale(1); }
+        45% { transform: scale(1.1); }
+      }
+      .star { animation: spin-pulse 2.4s ease-in-out infinite; }
+      @keyframes spin-pulse {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(72deg) scale(1.12); }
+      }
+      .bell { transform-origin: 50% 10%; animation: ring 2s ease-in-out infinite; }
+      @keyframes ring {
+        0%, 60%, 100% { transform: rotate(0deg); }
+        65% { transform: rotate(14deg); }
+        70% { transform: rotate(-12deg); }
+        75% { transform: rotate(8deg); }
+        80% { transform: rotate(-6deg); }
+        85% { transform: rotate(0deg); }
+      }
+      .loader { animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .check path {
+        stroke-dasharray: 30;
+        stroke-dashoffset: 30;
+        animation: draw 1.6s ease-in-out infinite;
+      }
+      @keyframes draw {
+        0% { stroke-dashoffset: 30; }
+        40%, 70% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -30; }
+      }
+      .search { animation: wobble 2s ease-in-out infinite; }
+      @keyframes wobble {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(-2px, -2px); }
+      }
+      .mail { animation: bounce 1.4s ease-in-out infinite; }
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+      }
+      .zap { animation: flicker 1.5s steps(1, end) infinite; }
+      @keyframes flicker {
+        0%, 55% { opacity: 1; }
+        60% { opacity: 0.2; }
+        65% { opacity: 1; }
+        70% { opacity: 0.35; }
+        75%, 100% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
